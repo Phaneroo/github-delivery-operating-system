@@ -48,7 +48,8 @@ function phraseRegex(phrases) {
  */
 function wholeCommentRegex(phrases) {
   const alternatives = phrases.map((p) => escapeRegExp(p.trim()).replace(/\s+/g, '\\s+'));
-  return new RegExp(`^(?:${alternatives.join('|')})[\\s\\p{P}\\p{S}\\p{Emoji_Modifier}\\uFE0F\\u200D]*$`, 'iu');
+  // A question mark is excluded: "ok?" asks, it doesn't approve.
+  return new RegExp(`^(?:${alternatives.join('|')})(?:(?!\\?)[\\s\\p{P}\\p{S}\\p{Emoji_Modifier}\\uFE0F\\u200D])*$`, 'iu');
 }
 
 /**
@@ -67,7 +68,9 @@ function matchVerdict(text, vocab) {
 
 // Release gate (authorize-deployment): original vocabulary, unchanged.
 const RELEASE_DECLINE_PHRASES = ['declined', 'rejected', 'reject', 'not approved'];
-const RELEASE_APPROVE_PHRASES = ['approved', 'approve', 'ok', 'go ahead'];
+const RELEASE_APPROVE_PHRASES = ['approved'];
+// Too common to trust as a prefix ("Ok, I'll test tomorrow"): whole comment only.
+const RELEASE_APPROVE_WHOLE_COMMENT = ['ok', 'approve', 'go ahead'];
 const RELEASE_QA_APPROVE_PHRASES = ['qa approved', 'approved', 'qa ok', 'looks good'];
 // The release gate's QA approver can decline too (added 1.12.0): the same
 // words as the release approver, plus the "qa"-prefixed forms.
@@ -77,8 +80,13 @@ const QA_DECLINE_RE = phraseRegex(RELEASE_QA_DECLINE_PHRASES);
 // One login in BOTH approver variables (the usual single-maintainer setup)
 // approves both sides with the same words, so the release words ("ok", "go
 // ahead") lift their own QA decline too.
-const QA_OR_RELEASE_APPROVE_RE = phraseRegex([...RELEASE_QA_APPROVE_PHRASES, ...RELEASE_APPROVE_PHRASES]);
-const APPROVE_RE = phraseRegex(RELEASE_APPROVE_PHRASES);
+const eitherRegex = (a, b) => new RegExp(`${a.source}|${b.source}`, 'iu');
+const RELEASE_WHOLE_RE = wholeCommentRegex(RELEASE_APPROVE_WHOLE_COMMENT);
+const QA_OR_RELEASE_APPROVE_RE = eitherRegex(
+  phraseRegex([...RELEASE_QA_APPROVE_PHRASES, ...RELEASE_APPROVE_PHRASES]),
+  RELEASE_WHOLE_RE,
+);
+const APPROVE_RE = eitherRegex(phraseRegex(RELEASE_APPROVE_PHRASES), RELEASE_WHOLE_RE);
 const QA_APPROVE_RE = phraseRegex(RELEASE_QA_APPROVE_PHRASES);
 
 // Rolling QA issue (qa-rollup-approval): QA_APPROVER only. GitHub Actions
@@ -362,6 +370,7 @@ module.exports = {
   otherQaDecliners,
   RELEASE_DECLINE_PHRASES,
   RELEASE_APPROVE_PHRASES,
+  RELEASE_APPROVE_WHOLE_COMMENT,
   RELEASE_QA_APPROVE_PHRASES,
   RELEASE_QA_DECLINE_PHRASES,
   ROLLING_QA_APPROVE_PHRASES,

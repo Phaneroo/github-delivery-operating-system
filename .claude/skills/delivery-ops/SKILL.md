@@ -160,7 +160,7 @@ This confirm-first default is for issues created **on explicit request** ("file 
 - Title: `[FEATURE] <one-line summary>`
 - Labels: `feature`, `needs-approval`
 - Body: mirror `feature_request.yml`'s fields (`Feature Summary`, `What It Is Meant to Satisfy`, `Requirements`, `Acceptance Criteria`, `Expected Tests`, `Platform(s) Affected`, `Priority`, `Designs / Links`) as `### <label>` / answer pairs.
-- Don't approve it on the user's behalf. The approver (the `FEATURE_APPROVER` repo variable, which is separate from `RELEASE_APPROVER` and has no fallback; a new Feature Request pings them, and says so on the issue if it is unset) comments an approve word (a comment starting `approved` or `go ahead`, ✅, or just `ok` / `approve` on its own) and the workflow swaps `needs-approval` for `approved`; `declined`/`rejected`/❌ adds `declined`, and only the approver who declined can lift it, by approving. After a decline, the issue's author comments `ready for review` (after updating the requirements) to put it back in the approver's queue; edits alone don't. Once `approved`, track the work on that same issue: link PRs, comment progress, close it when the feature ships. Before approval, only refine the requirements and tests; don't start the work.
+- Don't approve it on the user's behalf. The approver (the `FEATURE_APPROVER` repo variable, which is separate from `RELEASE_APPROVER` and has no fallback; a new Feature Request pings them, and says so on the issue if it is unset) comments an approve word (a comment starting `approved`, ✅, or just `ok` / `approve` / `go ahead` on its own) and the workflow swaps `needs-approval` for `approved`; `declined`/`rejected`/❌ adds `declined`, and only the approver who declined can lift it, by approving. After a decline, the issue's author comments `ready for review` (after updating the requirements) to put it back in the approver's queue; edits alone don't. Once `approved`, track the work on that same issue: link PRs, comment progress, close it when the feature ships. Before approval, only refine the requirements and tests; don't start the work.
 
 **Task** — no automation trigger, just structured tracking:
 - Title: `TASK - <one-line summary>`
@@ -172,7 +172,7 @@ This confirm-first default is for issues created **on explicit request** ("file 
 `authorize-deployment` only registers a comment if **both** of these hold:
 - It's posted by the exact GitHub login configured in the repo's `RELEASE_APPROVER` or `QA_APPROVER` variable. `gh issue comment` posts as whichever account `gh auth status` shows — if that's not the configured approver, the comment is just a comment, nothing fires.
 - The comment **leads with** one of the recognized keywords (case-insensitive; anything after the keyword is fine, but the keyword itself has to be at the start):
-  - Release approve: `approved`, `approve`, `ok`, `go ahead`
+  - Release approve: `approved`; or `approve`, `ok`, `go ahead` as the whole comment
   - Release decline: `declined`, `rejected`, `reject`, `not approved`
   - QA approve: `qa approved`, `approved`, `qa ok`, `looks good`
   - QA decline: `qa declined`, `qa rejected`, `declined`, `rejected`, `reject`, `not approved` — a QA decline blocks the release (`declined` label) just like a release approver's

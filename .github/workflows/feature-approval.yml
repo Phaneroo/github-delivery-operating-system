@@ -121,11 +121,11 @@ jobs:
             const approverNames = parseApproverNames(process.env.FEATURE_APPROVER);
             const isApprover = (login) => isApproverLogin(approverNames, login);
 
-            // "ok" / "approve" start too many ordinary sentences to trust as a
+            // "ok" / "approve" / "go ahead" start too many ordinary sentences to trust as a
             // prefix on a discussion thread, so they count only as the whole comment.
             const vocab = {
-              approve: phraseRegex(['approved', 'go ahead']),
-              approveWhole: wholeCommentRegex(['ok', 'approve']),
+              approve: phraseRegex(['approved']),
+              approveWhole: wholeCommentRegex(['ok', 'approve', 'go ahead']),
               decline: phraseRegex(RELEASE_DECLINE_PHRASES),
               approveEmoji: ['✅', '👍', '✔️', '✔'],
               declineEmoji: ['❌', '👎', '🚫'],

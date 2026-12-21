@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Ordinary replies could approve a release.** A comment that merely started with `ok`, `approve` or `go ahead` (for example "Ok, I will test tomorrow") counted as approval. Those words now count only as the whole comment; `approved` still works as a prefix. The same applies to `go ahead` on Feature Requests and to the Telegram alert. A whole-comment word ending in a question mark ("ok?", "tested?") no longer approves. ([#170](https://github.com/Phaneroo/github-delivery-operating-system/issues/170))
+
 ### Changed
 
 - **`feature-approval`**: the approver parsing, matching, mentions and the "`FEATURE_APPROVER` is not set" message are shared helpers in `authorize-deployment-verdict.js` instead of being repeated in each job. No change in behaviour. The notify job now checks out the repo (to load them) and drops a `permissions` block that repeated the workflow-level one.

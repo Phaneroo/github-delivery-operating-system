@@ -100,15 +100,9 @@ test('"okay" does not false-trigger as an approval', () => {
 });
 
 test('a hedged reply starting with the keyword does not approve past the hedge', () => {
-  // This is the false-positive the anchoring was built to fix in the first
-  // place: previously "ok" matched anywhere as a bare prefix and this read as
-  // an approval even though the approver was clearly not approving.
+  // "ok" counts only as the whole comment (#170), as docs/governance.md says.
   const result = computeVerdict([comment(RELEASE, 'ok, hold off, I have concerns')], RELEASE, QA);
-  // "ok" is followed by "," which is a word boundary, so this DOES match the
-  // approve keyword under the current rule (boundary, not "whole comment").
-  // Documented here as the accepted trade-off: keywords must lead the
-  // comment, but anything after the keyword is not inspected.
-  assert.equal(result.releaseVerdict, 'approved');
+  assert.equal(result.releaseVerdict, null);
 });
 
 test('QA approval keyword mid-sentence does not false-trigger', () => {
@@ -450,4 +444,26 @@ test('featureApproverUnsetMessage carries the marker the workflow looks for, the
   assert.ok(m.includes(FEATURE_APPROVER_UNSET));
   assert.match(m, /so nobody can approve this yet\./);
   assert.match(m, /separate from `RELEASE_APPROVER`/);
+});
+
+// --- #170: everyday words approve a release only as the whole comment ---
+
+test('release gate: a reply that only starts with ok / approve / go ahead is not approval', () => {
+  for (const body of [
+    'Ok, I will test tomorrow',
+    'Go ahead and fix the login first',
+    'Approve? Not before QA finishes',
+    'ok?',
+    'go ahead?',
+  ]) {
+    const r = computeVerdict([comment('solo', body)], 'solo', 'solo');
+    assert.equal(r.releaseVerdict, null, body);
+    assert.equal(r.qaVerdict, null, body);
+  }
+});
+
+test('release gate: the same words still approve on their own, and "approved" still leads', () => {
+  for (const body of ['ok', 'OK!', 'Approve.', 'go ahead \u2705', 'Go  ahead', 'approved, ship it']) {
+    assert.equal(computeVerdict([comment('rel1', body)], 'rel1', 'qa1').releaseVerdict, 'approved', body);
+  }
 });

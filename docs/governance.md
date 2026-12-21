@@ -60,7 +60,7 @@ The roll-up is a **best guess and informational only**: Delivery OS doesn't trac
 
 | Approver | Keywords to approve | Keywords to decline |
 |----------|---------------------|---------------------|
-| Release (`RELEASE_APPROVER`) | `approved`, `approve`, `ok`, `go ahead` | `declined`, `reject`, `not approved` |
+| Release (`RELEASE_APPROVER`) | `approved`; or `approve`, `ok`, `go ahead` as the whole comment | `declined`, `reject`, `not approved` |
 | QA (`QA_APPROVER`) | `qa approved`, `approved`, `qa ok`, `looks good` | `qa declined`, `qa rejected`, `declined`, `rejected`, `reject`, `not approved` |
 
 Both must approve → `ready-for-deploy` label. Any release approver **or** QA approver can decline → `declined` label (and `ready-for-deploy` is removed if it was set). The `declined` label is lifted as soon as the person who declined approves, even if the other side hasn't signed off yet.

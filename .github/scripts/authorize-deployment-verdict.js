@@ -48,8 +48,8 @@ function phraseRegex(phrases) {
  */
 function wholeCommentRegex(phrases) {
   const alternatives = phrases.map((p) => escapeRegExp(p.trim()).replace(/\s+/g, '\\s+'));
-  // A question mark is excluded: "ok?" asks, it doesn't approve.
-  return new RegExp(`^(?:${alternatives.join('|')})(?:(?!\\?)[\\s\\p{P}\\p{S}\\p{Emoji_Modifier}\\uFE0F\\u200D])*$`, 'iu');
+  // Question marks and "no" emoji are excluded: "ok?" asks and "ok 👎" refuses.
+  return new RegExp(`^(?:${alternatives.join('|')})(?:(?![?？؟❓❔⁉⁇❌👎🚫⛔✋🛑])[\\s\\p{P}\\p{S}\\p{Emoji_Modifier}\\uFE0F\\u200D])*$`, 'iu');
 }
 
 /**

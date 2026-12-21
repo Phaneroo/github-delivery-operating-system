@@ -774,6 +774,8 @@ function runInstall(options) {
   const variantSrc = flavor === 'lite' ? path.join(pkgRoot, LITE_REL_DIR, 'workflows') : workflowsSrc;
   workflowsCopied = 0;
   workflowsSkipped = 0;
+  // Noted before copying: see the script refresh below.
+  const newWorkflows = selected.workflows.filter((wf) => !fs.existsSync(path.join(workflowsDest, `${wf}.yml`)));
   // One at a time, in the bundle's order, so the log reads as it always has.
   for (const wf of selected.workflows) {
     const isVariant = variantWorkflows.includes(wf);
@@ -788,13 +790,24 @@ function runInstall(options) {
 
   // Copy the scripts the workflows above require() at runtime — required,
   // not optional, so (unlike templates/skill) this always runs too.
-  ({ copied: scriptsCopied, skipped: scriptsSkipped } = copyManagedFiles(
-    selected.scripts,
-    '.js',
-    scriptsSrc,
-    scriptsDest,
-    { overwrite, dryRun, relDir: '.github/scripts' }
-  ));
+  // A newly added workflow is this version's, so the scripts it require()s must
+  // be too: an older copy left in place may lack the functions it calls.
+  const stale = scriptsForWorkflows(flavor, newWorkflows).filter((name) => {
+    const src = path.join(scriptsSrc, `${name}.js`);
+    const dest = path.join(scriptsDest, `${name}.js`);
+    return fs.existsSync(src) && fs.existsSync(dest) && !fs.readFileSync(src).equals(fs.readFileSync(dest));
+  });
+  scriptsCopied = 0;
+  scriptsSkipped = 0;
+  for (const name of selected.scripts) {
+    const result = copyManagedFiles([name], '.js', scriptsSrc, scriptsDest, {
+      overwrite: overwrite || stale.includes(name),
+      dryRun,
+      relDir: '.github/scripts',
+    });
+    scriptsCopied += result.copied;
+    scriptsSkipped += result.skipped;
+  }
 
   // The CommonJS-pinning package.json (see SCRIPTS_PACKAGE_JSON above) and
   // labels.tsv (the data file labels.js, just copied via SCRIPTS, parses) —

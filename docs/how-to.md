@@ -111,7 +111,7 @@ Packs (`qa`, `telegram`) are named groups; any single workflow works by name too
 
 ## Approve a Release
 
-**Single approval:** Release approver comments `approved`, `approve`, or `ok` on the production release issue.
+**Single approval:** Release approver comments `approved` on the production release issue, or `approve`, `ok` or `go ahead` as the whole comment.
 
 **Dual approval:** Both must comment:
 - Release approver: `approved`, or `approve`, `ok`, `go ahead` as the whole comment
@@ -248,6 +248,5 @@ npx github-delivery-os uninstall --dry-run .           # Preview
 | Report bug | New issue → Bug Report |
 | Propose a feature | New issue → Feature Request; `FEATURE_APPROVER` comments `approved`; after a decline, the author comments `ready for review` |
 | QA request | New issue → QA REQUEST |
-| Propose a feature | New issue → Feature Request; the approver comments `approved` to start it |
 | Enable Telegram | `npx github-delivery-os add telegram .`, then add TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID |
 | Uninstall | Delete workflow files |

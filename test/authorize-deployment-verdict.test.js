@@ -467,3 +467,10 @@ test('release gate: the same words still approve on their own, and "approved" st
     assert.equal(computeVerdict([comment('rel1', body)], 'rel1', 'qa1').releaseVerdict, 'approved', body);
   }
 });
+
+test('release gate: a question mark or a "no" emoji after an everyday word is not approval', () => {
+  for (const body of ['ok ❌', 'ok 👎', 'ok ❓', 'ok？', 'go ahead ⛔', 'approve 🚫']) {
+    assert.equal(computeVerdict([comment('rel1', body)], 'rel1', 'qa1').releaseVerdict, null, body);
+  }
+  assert.equal(computeVerdict([comment('rel1', 'ok 👍')], 'rel1', 'qa1').releaseVerdict, 'approved');
+});

@@ -5,11 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.16.1] - 2026-12-21
 
 ### Fixed
 
 - **Ordinary replies could approve a release.** A comment that merely started with `ok`, `approve` or `go ahead` (for example "Ok, I will test tomorrow") counted as approval. Those words now count only as the whole comment; `approved` still works as a prefix. The same applies to `go ahead` on Feature Requests and to the Telegram alert. A whole-comment word ending in a question mark ("ok?", "tested?") no longer approves. ([#170](https://github.com/Phaneroo/github-delivery-operating-system/issues/170))
+- **Upgrading with a release or feature still open:** older comments are re-read with the new rules, so an earlier "ok, ..." or "go ahead, ..." no longer counts and a decline it had lifted can return. The approver comments `approved` again.
+- **Adding a pack could leave an old script in place.** `add` now refreshes the script a newly added workflow needs, so Feature Requests work after `add features` on a 1.16.0 install.
 
 ### Changed
 

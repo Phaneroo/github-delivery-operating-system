@@ -2641,3 +2641,16 @@ test('install --update suggests [skip ci] when it rewrote files; a fresh install
     rm(dir);
   }
 });
+
+test('adding a workflow refreshes an older copy of the script it requires', () => {
+  const dir = mkTmpRepo();
+  try {
+    inRepoQuietly(dir, () => runInstall({ targetDir: '.', bundle: 'lite' }));
+    const script = path.join(dir, '.github', 'scripts', 'authorize-deployment-verdict.js');
+    fs.writeFileSync(script, '// an older release of this script\n');
+    add(dir, 'features');
+    assert.equal(typeof require(script).parseApproverNames, 'function');
+  } finally {
+    rm(dir);
+  }
+});

@@ -141,7 +141,7 @@ jobs:
             # ("approved" leading; ok|approve|go ahead as the whole comment) — it used to
             # miss "ok"/"go ahead"/"approve", so a release could be approved
             # for real with no Telegram alert sent for it.
-            elif [[ "${{ contains(github.event.issue.labels.*.name || fromJSON('[]'), 'production') }}" == "true" ]] && [[ ",$(echo "${RELEASE_APPROVER,,}" | tr -d ' @')," == *",${ACTOR,,},"* ]] && { echo "$COMMENT_BODY" | grep -iqE "^approved\b" || echo "$COMMENT_BODY" | tr '\n' ' ' | grep -iqE "^ *(ok|approve|go +ahead)[^[:alnum:]?]*$"; }; then
+            elif [[ "${{ contains(github.event.issue.labels.*.name || fromJSON('[]'), 'production') }}" == "true" ]] && [[ ",$(echo "${RELEASE_APPROVER,,}" | tr -d ' @')," == *",${ACTOR,,},"* ]] && echo "$COMMENT_BODY" | tr '\r\n' '  ' | grep -iqE "^ *(approved\b|(ok|approve|go +ahead)[^[:alnum:]?]*$)" && ! echo "$COMMENT_BODY" | grep -qE "^ *(ok|approve|go +ahead).*(？|❓|❔|❌|👎|🚫|⛔)"; then
               MESSAGE="🟢🛡️ RELEASE APPROVED%0A$TITLE%0A$URL%0A---%0A👤 $ACTOR%0A🕒 $TIMESTAMP"
 
             elif [[ "${{ contains(github.event.issue.labels.*.name || fromJSON('[]'), 'bug') }}" == "true" ]]; then

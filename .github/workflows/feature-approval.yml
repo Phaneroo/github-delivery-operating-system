@@ -8,8 +8,8 @@ name: Feature Approval
 #   notify   a new `feature` issue (or one that gets the label later) pings the
 #            feature approver(s), once; the author is never pinged about their
 #            own request
-#   approve  a comment starting with `approved` / `go ahead` / ✅ 👍 ✔️, or
-#            consisting only of `ok` / `approve` (so "ok, but what about X?"
+#   approve  a comment starting with `approved` / ✅ 👍 ✔️, or
+#            consisting only of `ok` / `approve` / `go ahead` (so "ok, but"
 #            in a discussion is not an approval)
 #            → `approved` added, `needs-approval`/`declined` removed
 #   decline  a comment starting with declined / rejected / not approved or

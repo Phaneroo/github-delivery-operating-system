@@ -114,7 +114,7 @@ Packs (`qa`, `telegram`) are named groups; any single workflow works by name too
 **Single approval:** Release approver comments `approved`, `approve`, or `ok` on the production release issue.
 
 **Dual approval:** Both must comment:
-- Release approver: `approved`, `approve`, `ok`, or `go ahead`
+- Release approver: `approved`, or `approve`, `ok`, `go ahead` as the whole comment
 - QA approver: `qa approved`, `approved`, `qa ok`, or `looks good`
 
 Once both approve, the issue receives `ready-for-deploy`. To decline, a release approver comments `declined`, `reject`, or `not approved`. With several release approvers, one approver's decline can only be lifted by that same person approving.
@@ -129,7 +129,7 @@ Set up once: add the repo variable `FEATURE_APPROVER` (Settings → Secrets and 
 2. Fill in the requirements, what it is meant to satisfy, acceptance criteria and the expected tests
 3. Submit
 
-**What happens:** the issue gets `feature` and `needs-approval`, and `FEATURE_APPROVER` is pinged. The approver comments `approved` (also `go ahead`, ✅, or just `ok`) and the issue moves to `approved`; the same issue then tracks the work (link PRs, close it when the feature ships). `declined` (or `rejected`, ❌) adds `declined`. After a decline, the author updates the requirements and comments `ready for review` to put it back in the approver's queue; edits alone don't. With several approvers, a decline can only be lifted by the person who declined it.
+**What happens:** the issue gets `feature` and `needs-approval`, and `FEATURE_APPROVER` is pinged. The approver comments `approved` (also ✅, or just `ok` or `go ahead` as the whole comment) and the issue moves to `approved`; the same issue then tracks the work (link PRs, close it when the feature ships). `declined` (or `rejected`, ❌) adds `declined`. After a decline, the author updates the requirements and comments `ready for review` to put it back in the approver's queue; edits alone don't. With several approvers, a decline can only be lifted by the person who declined it.
 
 ---
 
@@ -214,7 +214,7 @@ npx github-delivery-os uninstall --dry-run .           # Preview
 
 | Approver | Approve | Decline |
 |----------|---------|---------|
-| Release | `approved`, `approve`, `ok`, `go ahead` | `declined`, `reject`, `not approved` |
+| Release | `approved`; or `approve`, `ok`, `go ahead` as the whole comment | `declined`, `reject`, `not approved` |
 | QA | `qa approved`, `approved`, `qa ok`, `looks good` | `qa declined`, `qa rejected`, `declined`, `reject`, `not approved` |
 
 ---
